@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teekay Luxe</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #D4AF37;
+      --black: #000;
+      --dark-gray: #111;
+      --light-gray: #333;
+      --white: #fff;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--black);
+      color: var(--gold);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--black);
+      border-bottom: 1px solid var(--gold);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 15px 40px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    
+    .nav-icons {
+      display: flex;
+      gap: 25px;
+    }
+    
+    .nav-icon {
+      font-size: 22px;
+      color: var(--gold);
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .nav-icon:hover {
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: red;
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+     background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+     background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    
+    .hero h2 {
+      font-size: 5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    
+    .hero p {
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 40px;
+    }
+    
+    btn floating {
+ padding:10px;
+font-size:2rem;
+background:gold;
+color:black;
+  
+}
+    
+    /* Sections */
+    .section {
+      padding: 100px 0;
+    }
+    
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 70px;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--gold);
+    }
+    
+    /* Collection */
+    .collection {
+      background-color: var(--black);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .product-card {
+      background-color: var(--dark-gray);
+      border: 1px solid var(--gold);
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+    
+    .product-actions {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .action-btn:hover {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    .product-info {
+      padding: 25px;
+    }
+    
+    .product-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+    
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    
+    .product-detail {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .product-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .product-btn {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--gold);
+    }
+    
+    .cart-btn {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+    
+    .cart-btn:hover {
+      background-color: var(--gold-dark);
+    }
+    
+    .details-btn {
+      background-color: transparent;
+      color: var(--gold);
+    }
+    
+    .details-btn:hover {
+      background-color: rgba(255, 215, 0, 0.1);
+    }
+    
+    /* About */
+    .about {
+      background-color: var(--dark-gray);
+    }
+    
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .testimonial-card {
+      background-color: var(--dark-gray);
+      border: 1px solid var(--gold);
+      border-radius: 15px;
+      padding: 30px;
+      transition: var(--transition);
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+    }
+    
+    .testimonial-text {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--gold);
+      text-align: right;
+    }
+    
+    
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--charcoal-gray);
+            padding: 50px;
+            border-radius: 5px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--gold-accent);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(13, 13, 13, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--off-white);
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold-accent);
+            outline: none;
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-button {
+            padding: 16px 40px;
+            background: var(--gold-accent);
+            color: var(--jet-black);
+            border: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-button:hover {
+            background: var(--royal-bronze);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-map {
+            height: 300px;
+            background: var(--charcoal-gray);
+            border-radius: 5px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            font-size: 20px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--charcoal-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--gold-accent);
+        }
+
+        .contact-text {
+            font-size: 18px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--charcoal-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--off-white);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--gold-accent);
+            color: var(--jet-black);
+            transform: translateY(-5px);
+        }
+/* Contact */
+    .contact {
+      background-color: var(--dark-gray);
+      text-align: center;
+    }
+    
+    .contact-info {
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+    
+    .contact-info i {
+      margin-right: 10px;
+      color: var(--gold);
+    }
+    
+  
+    
+       /* Footer */
+        .footer {
+            background: #080808;
+            padding: 60px 5% 30px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: var(--gold-accent);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 14px;
+            color: rgba(245, 245, 245, 0.7);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold-accent);
+            color: var(--jet-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--royal-bronze);
+        }
+
+/* Animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--gold);
+      color: var(--black);
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      z-index: 10000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      overflow: auto;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      background-color: var(--dark-gray);
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      width: 90%;
+      max-width: 800px;
+      padding: 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 28px;
+      color: var(--gold);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .close-btn:hover {
+      color: var(--white);
+      transform: rotate(90deg);
+    }
+    
+    .modal-header {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .modal-image {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+    }
+    
+    .modal-info {
+      flex: 1;
+    }
+    
+    .modal-title {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    
+    .modal-price {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    
+    .modal-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 30px;
+    }
+    
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .spec-item {
+      display: flex;
+      align-items: center;
+    }
+    
+    .spec-icon {
+      color: var(--gold);
+      margin-right: 10px;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero h2 {
+        font-size: 4rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+      
+      .modal-header {
+        flex-direction: column;
+      }
+      
+      .modal-image {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+      
+      .logo {
+        font-size: 24px;
+      }
+      
+      .nav-icon {
+        font-size: 20px;
+      }
+      
+      .hero h2 {
+        font-size: 3rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .section {
+        padding: 70px 0;
+      }
+      
+      .modal-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .contact-info {
+        font-size: 1.2rem;
+      }
+      
+      .modal-content {
+        padding: 30px 20px;
+      }
+      
+      .modal-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="logo">Teekay Luxe</a>
+    <div class="nav-icons">
+      <div class="nav-icon">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="nav-icon cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count">0</span>
+      </div>
+      <div class="nav-icon">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="nav-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <h2>Where quality meet class</h2>
+      <p>Crafted for elegance. Designed for precision.</p>
+      <a style=" background-color: gold; color: #000; padding: 16px 100px; border-radius:10px; font-weight: bold; text-decoration: none; transition: background-color 0.3s ease;" href="#collection" class="btn floating">Shop Now</a>
+     <br>
+<br>
+<br>
+<a href="https://wa.me/+2347087006807" target="_blank" rel="noopener noreferrer" style="background-color: black; color: gold;  border-radius:10px; font-weight: bold; text-decoration: none; ">Ask for watch spec</a>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection" class="section collection">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Our Collection</h2>
+      <div class="products-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-right">About Us</h2>
+      <div class="about-content" data-aos="fade-right" data-aos-delay="100">
+        <p>At Teekay Watches, we believe a watch is more than just a timepiece — it's a statement of style, luxury, and precision. Every watch in our collection is carefully selected to meet the highest standards of craftsmanship.</p>
+        <p>Our dedication to excellence extends beyond our products to our customer service, ensuring an unparalleled shopping experience for every client.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Testimonials</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" data-aos="fade-up">
+          <p class="testimonial-text">“Absolutely stunning watch. The quality is unmatched and the attention to detail is remarkable. I receive compliments every time I wear it.”</p>
+          <h4 class="testimonial-author">— Daniel O.</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+          <p class="testimonial-text">“Teekay Watches delivers elegance and reliability. Their customer service is exceptional and the packaging made it feel like a special occasion.”</p>
+          <h4 class="testimonial-author">— Sarah L.</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <p class="testimonial-text">You really need to try there watches out</p>
+          <h4 class="testimonial-author">— Mike B.</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-left">Contact Us</h2>
+      <div class="contact-info" data-aos="fade-left" data-aos-delay="100">
+        <p><i class="fas fa-phone"></i> +234 708 700 6807</p>
+        <p><i class="fas fa-envelope"></i> teekayeducationalconsults@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Our concierge team is ready to assist with any inquiries</p>
+        
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3 class="form-title">Send a Message</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="form-button">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div class="contact-map">
+                    <i class="fas fa-map-marker-alt"></i> Ekiti, Nigeria
+                </div>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">+234 708 700 6807</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">teekayeducationalconsults@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">Mon-Fri: 9AM - 10PM</div>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/de_tee_kay?igsh=MThhb3p2YzFpNnl5eQ==" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/14aXqqC9YY/" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/MrAdedigba001?t=VdfbHM_VFHj3RCyPEipTAA&s=09" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Teekay Lux</h4>
+                <p>Newly establish wrist watch,bracelet, and other fashion Accessories.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Collections</h4>
+                <div class="footer-links">
+                    <p >Men's Watches</p>
+                    <p>Women's Watches</p>
+                    <p>Digital Editions</p>
+                    <p>Vintage Collection</p>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Customer Service</h4>
+                <div class="footer-links">
+                    <a href="https://wa.me/+234 708 700 6807">Contact Us</a>
+                    <a href="faq.html">Frequently asked question</a>
+          
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Deliver to</h4>
+                <div class="footer-links">
+                    <a href="#">Oye ekiti</a>
+                    <a href="#">Ado ekiti</a>
+                    <a href="#">Akure</a>
+                    <a href="#">Ondo</a>
+                    <a href="#">Ikole
+<br>Anywhere in Nigeria</a>
+                </div>
+            </div>
+        </div>
+     
+        <div class="footer-bottom">
+            <p>&copy; 2025 Teekay Lux⌚️. All rights reserved. </p>
+<br>
+<br>
+<br>
+<p>Built by Alonge israel</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+       <a href="#"><div class="back-to-top">
+  <i class="fas fa-arrow-up"></i>
+    </div>
+  <!-- Product Details Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <div class="modal-header">
+        <img id="modalImage" class="modal-image" src="" alt="Product Image">
+        <div class="modal-info">
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalPrice" class="modal-price"></p>
+          <p id="modalDescription" class="modal-description"></p>
+          
+          <div class="modal-specs">
+            <div class="spec-item">
+              <div class="spec-icon"><i class="fas fa-clock"></i></div>
+              <span>Movement: <span id="modalMovement"></span></span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon"><i class="fas fa-shield-alt"></i></div>
+              <span>Water Resistance: <span id="modalWaterResistance"></span></span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon"><i class="fas fa-circle"></i></div>
+              <span>Case Material: <span id="modalCaseMaterial"></span></span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon"><i class="fas fa-link"></i></div>
+              <span>Strap Material: <span id="modalStrapMaterial"></span></span>
+            </div>
+          </div>
+          
+          <div class="modal-actions">
+            <button id="modalCartBtn" class="product-btn cart-btn">Add to Cart</button>
+            <button class="product-btn details-btn" onclick="buyNow()">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Product added to cart!</div>
+
+  <!-- Scripts -->
+  <script src="https://kit.fontawesome.com/2d1a8bc8b3.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Firebase SDK -->
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyD72h_PQ-Sm62D5XL0apG7OhUKKD4RML4k",
+      authDomain: "teekay-b3f8a.firebaseapp.com",
+      projectId: "teekay-b3f8a",
+      storageBucket: "teekay-b3f8a.firebasestorage.app",
+      messagingSenderId: "867055448141",
+      appId: "1:867055448141:web:f6c0849024e6f703aeac04"
+    };
+    
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+    
+    // Initialize EmailJS
+    emailjs.init("NJC_8at7ej98q5eOr");
+    
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    let lastScrollTop = 0;
+    
+    window.addEventListener('scroll', () => {
+      let scrollTop = window.scrollY || document.documentElement.scrollTop;
+      
+      // Disappearing navbar effect
+      if (scrollTop > lastScrollTop) {
+        navbar.style.top = "-80px";
+      } else {
+        navbar.style.top = "0";
+      }
+      lastScrollTop = scrollTop;
+      
+      // Scrolled class for styling
+      if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Toast notification function
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Cart functionality
+    let cartCount = 0;
+    const cartCountElement = document.querySelector('.cart-count');
+    
+    function updateCartCount() {
+      cartCountElement.textContent = cartCount;
+    }
+    
+    // Modal functionality
+    const modal = document.getElementById('productModal');
+    const closeBtn = document.querySelector('.close-btn');
+    let currentProduct = null;
+    
+    // Open modal function
+    function openModal(product) {
+      currentProduct = product;
+      document.getElementById('modalImage').src = product.image;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalPrice').textContent = product.price;
+      document.getElementById('modalDescription').textContent = product.detail || "Premium luxury watch with exquisite craftsmanship.";
+      document.getElementById('modalMovement').textContent = product.movement || "Automatic";
+      document.getElementById('modalWaterResistance').textContent = product.waterResistance || "50m";
+      document.getElementById('modalCaseMaterial').textContent = product.caseMaterial || "Stainless Steel";
+      document.getElementById('modalStrapMaterial').textContent = product.strapMaterial || "Leather";
+      
+      modal.style.display = "flex";
+    }
+    
+    // Close modal
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = "none";
+    });
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+    
+    // Add to cart from modal
+    document.getElementById('modalCartBtn').addEventListener('click', () => {
+      if (currentProduct) {
+        cartCount++;
+        updateCartCount();
+        showToast(`${currentProduct.name} added to cart!`);
+        modal.style.display = "none";
+      }
+    });
+    
+    // Buy now function
+    function buyNow() {
+      if (!currentProduct) return;
+      
+      window.open(`https://wa.me/2347087006807?text=Hello, I'm interested in buying the ${currentProduct.name} for ${currentProduct.price}`, '_blank');
+      
+      emailjs.send("service_mvib2dl", "template_e69cfbj", {
+        product_name: currentProduct.name,
+        product_price: currentProduct.price
+      }).then(() => {
+        showToast("✅ Email sent to Teekay Watches!");
+      });
+      
+      modal.style.display = "none";
+    }
+    
+    // Render products from Firestore
+    async function renderProducts() {
+      const productGrid = document.getElementById('productGrid');
+      productGrid.innerHTML = "<div class='loading'>Loading products...</div>";
+      
+      try {
+        const querySnapshot = await getDocs(collection(db, "products"));
+        
+        if (querySnapshot.empty) {
+          productGrid.innerHTML = "<div class='no-products'>No products available at the moment.</div>";
+          return;
+        }
+        
+        productGrid.innerHTML = "";
+        
+        querySnapshot.forEach((doc) => {
+          const product = doc.data();
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}">
+              <div class="product-actions">
+                <div class="action-btn wishlist-btn">
+                  <i class="far fa-heart"></i>
+                </div>
+                <div class="action-btn quickview-btn">
+                  <i class="far fa-eye"></i>
+                </div>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">${product.name}</h3>
+              <p class="product-price">₦${product.price}</p>
+       <p class="product-detail">${product.detail}</p>
+            
+    <div class="product-buttons">
+                <div class="product-btn cart-btn">Add to Cart</div>
+                <div class="product-btn details-btn">Details</div>
+              </div>
+            </div>
+          `;
+          
+          // Add to cart functionality
+          const cartBtn = card.querySelector('.cart-btn');
+          cartBtn.addEventListener('click', () => {
+            cartCount++;
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+          });
+          
+          // Wishlist functionality
+          const wishlistBtn = card.querySelector('.wishlist-btn');
+          wishlistBtn.addEventListener('click', (e) => {
+            const icon = e.currentTarget.querySelector('i');
+            if (icon.classList.contains('far')) {
+              icon.classList.remove('far');
+              icon.classList.add('fas');
+              showToast(`${product.name} added to wishlist!`);
+            } else {
+              icon.classList.remove('fas');
+              icon.classList.add('far');
+            }
+          });
+          
+          // Details button functionality
+          const detailsBtn = card.querySelector('.details-btn');
+          detailsBtn.addEventListener('click', () => {
+            openModal(product);
+          });
+          
+          // Quick view functionality
+          const quickviewBtn = card.querySelector('.quickview-btn');
+          quickviewBtn.addEventListener('click', () => {
+            openModal(product);
+          });
+          
+          productGrid.appendChild(card);
+        });
+        
+        // Initialize animations for new elements
+        AOS.refresh();
+      } catch (error) {
+        console.error("Error loading products:", error);
+        productGrid.innerHTML = "<div class='error'>Error loading products. Please try again later.</div>";
+      }
+    }
+    
+    // Load products when page loads
+    document.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+</body>
+</html>

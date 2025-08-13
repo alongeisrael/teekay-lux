@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Watch Boutique - FAQs</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #000000;
+            --light-bg: #f5f5f5;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .faq-header h2 {
+            color: var(--black);
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .faq-header p {
+            color: var(--gold);
+            font-size: 18px;
+            font-weight: 300;
+            margin-top: 0;
+        }
+        
+        .faq-section {
+            margin-bottom: 30px;
+        }
+        
+        .faq-section h3 {
+            color: var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background-color: var(--black);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            background-color: #222;
+        }
+        
+        .faq-answer {
+            padding: 20px;
+            background-color: white;
+            color: #333;
+            display: none;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        .faq-toggle {
+            color: var(--gold);
+            font-size: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .faq-header h2 {
+                font-size: 26px;
+            }
+            
+            .faq-question {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="faq-container">
+        <div class="faq-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Find answers to common questions about our products and services</p>
+        </div>
+        
+        <div class="faq-section">
+            <h3>Teekay luxe</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Are your products fake or grey (parallel) imports?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>All our products are 100% authentic and sourced directly from authorized dealers or manufacturers. We do not deal in fake or grey market imports.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is there a guarantee on your product?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, all our products come with a manufacturer's warranty. The duration varies by brand and product.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What happens if an item I ordered is out of stock?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We will notify you immediately if an item is out of stock and offer you the option to wait for restocking, choose an alternative, or receive a full refund.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I use a promo code?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>During checkout, you'll find a field to enter your promo code. After applying, the discount will be reflected in your order total.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How does the sign up discount work?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>When you sign up for our newsletter, you'll receive a unique discount code via email that can be applied to your first purchase.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What payment methods are accepted?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept  , cash and bank transfers. Some payment options may vary by region.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq-section">
+            <h3>Services</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I get an item repaired?
+                    <span class="faq-toggle">+</span>
+                </div>
+             
+            </div>
+        </div>
+        
+      
+                <div class="faq-answer">
+                    <p>Standard shipping typically takes 3-5 business days. Express options are available at checkout for faster delivery.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                answer.classList.toggle('active');
+                
+                if (answer.classList.contains('active')) {
+                    toggle.textContent = '-';
+                } else {
+                    toggle.textContent = '+';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
